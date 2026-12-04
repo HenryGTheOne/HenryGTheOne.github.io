@@ -198,3 +198,38 @@ html:has(.lightbox[open]) { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.gallery-cover {
+  height: 155px;
+  background: #e8edff url("images/work-gallery-grid.svg") center / cover;
+}
+
+.gallery-cover-filter {
+  position: absolute;
+}
+
+.gallery-cover-photos {
+  position: absolute;
+  inset: 36px 0 13px;
+  width: min(68%, 228px);
+  margin-inline: auto;
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.gallery-cover .gallery-cover-photos img {
+  height: 100%;
+  border: 1px solid #3756cd;
+  border-radius: 3px;
+  filter: url("#gallery-cover-blue");
+}
+
+.gallery-cover-photos img:nth-child(2) {
+  object-position: center 37%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-cover-photos { transition: transform 180ms ease; }
+  .card:hover .gallery-cover-photos { transform: translateY(-2px); }
+}
