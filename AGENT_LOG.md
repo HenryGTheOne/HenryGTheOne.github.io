@@ -18,3 +18,9 @@ Created a root-level static portfolio, eight dedicated work pages, a responsive 
 - Credited the four-person Fall 2026 UIUC teams on Orlando and AWG. Linked the official MCO Traffic Statistics page and identified the weather input as daily Orlando-area observations. The project materials did not identify the weather provider.
 - Added the Campustown live-app link alongside its GitHub repository. GitHub confirmed a successful Pages deployment for that URL. Direct requests to Campustown and LinkedIn were blocked by the verification environment. Both GitHub links returned HTTP 200, and the official MCO statistics page was verified separately.
 - Checked all nine pages in Chromium at 16 widths from 320px through 1440px in Light and Dark modes. All 288 layout checks passed without horizontal overflow. Verified 50 local URLs and their anchors, inline image decoding, keyboard filtering, both navigation directions, and the gallery lightbox. Scanned the page copy for placeholder text.
+
+## Round 4 — Homepage gallery cover
+
+- Replaced the FIG. 07 cover with a 2×2 collage of the existing WebP previews for Manhattan Sunset, Statue of Liberty, Autumn on Campus, and Seattle Skyline.
+- Matched the other project covers' light grid and frame, kept the existing badge placement, and mapped photo tones from the illustration blue `#3756cd` to the plate color `#e8edff`. Added a two-pixel hover lift that respects reduced-motion preferences.
+- Verified cover geometry, image loading, and overflow in Chromium at 320, 390, 768, and 1440 pixels in Light and Dark modes. Reviewed mobile and desktop screenshots, checked hover and reduced motion, and confirmed gallery detail images render without the filter.
