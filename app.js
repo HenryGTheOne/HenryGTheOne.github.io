@@ -26,3 +26,30 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+
+const projectFilters = document.querySelector('.project-filters');
+
+if (projectFilters) {
+  const filters = [...projectFilters.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll('#project-grid .card')];
+  const count = document.querySelector('#project-count');
+
+  projectFilters.hidden = false;
+  projectFilters.addEventListener('click', event => {
+    const selected = event.target.closest('button[data-filter]');
+    if (!selected || selected.getAttribute('aria-pressed') === 'true') return;
+
+    filters.forEach(button => {
+      button.setAttribute('aria-pressed', String(button === selected));
+    });
+
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const matches = selected.dataset.filter === 'all'
+        || card.dataset.category === selected.dataset.filter;
+      card.hidden = !matches;
+      visibleCount += Number(matches);
+    });
+    count.textContent = `${visibleCount} of ${cards.length} projects shown.`;
+  });
+}
